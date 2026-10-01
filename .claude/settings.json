@@ -5,7 +5,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "cd \"$CLAUDE_PROJECT_DIR\" && tree -I '__pycache__|*.pyc|.git' > docs/structure.md; echo '=== docs/structure.md (refreshed) ==='; cat docs/structure.md; echo; echo '=== .claude/state.md ==='; cat .claude/state.md; echo; echo 'Reminder: reconcile CLAUDE.md with state.md (CLAUDE.md session-start step 4).'",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && tree -I '__pycache__|*.pyc|.git|logs' > docs/structure.md; echo '=== docs/structure.md (refreshed) ==='; cat docs/structure.md; echo; echo '=== .claude/state.md ==='; cat .claude/state.md; echo; echo 'Reminder: reconcile CLAUDE.md with state.md (CLAUDE.md session-start step 4).'",
             "statusMessage": "Refreshing structure.md and loading state.md"
           }
         ]

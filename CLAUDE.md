@@ -8,7 +8,7 @@ dashboards via Grafana.
 ---
 ## Session start
 At the start of every session:
-1. Run `tree -I '__pycache__|*.pyc|.git' > docs/structure.md` to refresh repo structure
+1. Run `tree -I '__pycache__|*.pyc|.git|logs' > docs/structure.md` to refresh repo structure
 2. Read docs/structure.md
 3. Read .claude/state.md
 4. Update CLAUDE.md wrt. the points written in .claude/state.md

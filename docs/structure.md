@@ -4,75 +4,11 @@
 ├── README.md
 ├── dbt
 ├── docs
+│   ├── architecture.md
 │   └── structure.md
 ├── launchd
 │   ├── com.fitmon.pipeline-health-check.plist
 │   └── com.fitmon.sync-hevy.plist
-├── logs
-│   ├── launchd-health-check.log
-│   ├── launchd-sync-hevy.log
-│   ├── pipeline_2026-07-03.log
-│   ├── pipeline_2026-07-13.log
-│   ├── pipeline_2026-07-17.log
-│   ├── pipeline_2026-07-29.log
-│   ├── pipeline_2026-07-30.log
-│   ├── pipeline_2026-07-31.log
-│   ├── pipeline_2026-08-01.log
-│   ├── pipeline_2026-08-02.log
-│   ├── pipeline_2026-08-03.log
-│   ├── pipeline_2026-08-04.log
-│   ├── pipeline_2026-08-05.log
-│   ├── pipeline_2026-08-06.log
-│   ├── pipeline_2026-08-07.log
-│   ├── pipeline_2026-08-08.log
-│   ├── pipeline_2026-08-09.log
-│   ├── pipeline_2026-08-10.log
-│   ├── pipeline_2026-08-11.log
-│   ├── pipeline_2026-08-12.log
-│   ├── pipeline_2026-08-13.log
-│   ├── pipeline_2026-08-14.log
-│   ├── pipeline_2026-08-15.log
-│   ├── pipeline_2026-08-16.log
-│   ├── pipeline_2026-08-17.log
-│   ├── pipeline_2026-08-18.log
-│   ├── pipeline_2026-08-19.log
-│   ├── pipeline_2026-08-20.log
-│   ├── pipeline_2026-08-21.log
-│   ├── pipeline_2026-08-22.log
-│   ├── pipeline_2026-08-23.log
-│   ├── pipeline_2026-08-24.log
-│   ├── pipeline_2026-08-25.log
-│   ├── pipeline_2026-08-26.log
-│   ├── pipeline_2026-08-27.log
-│   ├── pipeline_2026-08-28.log
-│   ├── pipeline_2026-08-29.log
-│   ├── pipeline_2026-08-30.log
-│   ├── pipeline_2026-08-31.log
-│   ├── pipeline_2026-09-01.log
-│   ├── pipeline_2026-09-04.log
-│   ├── pipeline_2026-09-05.log
-│   ├── pipeline_2026-09-06.log
-│   ├── pipeline_2026-09-07.log
-│   ├── pipeline_2026-09-08.log
-│   ├── pipeline_2026-09-09.log
-│   ├── pipeline_2026-09-10.log
-│   ├── pipeline_2026-09-11.log
-│   ├── pipeline_2026-09-12.log
-│   ├── pipeline_2026-09-14.log
-│   ├── pipeline_2026-09-15.log
-│   ├── pipeline_2026-09-16.log
-│   ├── pipeline_2026-09-17.log
-│   ├── pipeline_2026-09-18.log
-│   ├── pipeline_2026-09-19.log
-│   ├── pipeline_2026-09-20.log
-│   ├── pipeline_2026-09-21.log
-│   ├── pipeline_2026-09-22.log
-│   ├── pipeline_2026-09-23.log
-│   ├── pipeline_2026-09-24.log
-│   ├── pipeline_2026-09-25.log
-│   ├── pipeline_2026-09-26.log
-│   ├── pipeline_2026-09-27.log
-│   └── pipeline_2026-09-28.log
 ├── notebooks
 │   └── data_check.ipynb
 ├── pyproject.toml
@@ -123,4 +59,4 @@
 │   └── create_raw_tables.sql
 └── uv.lock
 
-20 directories, 104 files
+19 directories, 41 files

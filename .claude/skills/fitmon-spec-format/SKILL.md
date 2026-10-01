@@ -1,13 +1,13 @@
 ---
 name: fitmon-spec-format
-description: Use whenever drafting a new FitMon implementation spec (Claude chat) or before implementing a spec file pasted into the repo (Claude Code). Enforces the FitMon spec-driven-development template — section order, required subsections, and standing project rules (uv only, no ORM, parameterized SQL, .env-only credentials, idempotent upserts). Trigger on: "draft a spec for...", "write a spec...", a pasted spec_*.md file, or "implement spec_*.md".
+description: Use whenever drafting a new FitMon implementation spec (Claude chat) or before implementing a spec file pasted into the repo (Claude Code). Enforces the FitMon spec-driven-development template — section order, required subsections, and standing project rules (uv only, no ORM, parameterized SQL, .env-only credentials, idempotent upserts). Also runs the closing gate (tests, state.md, CLAUDE.md status table, structure.md) once a spec's implementation is finished. Trigger on: "draft a spec for...", "write a spec...", a pasted spec_*.md file, "implement spec_*.md", or "close/finish/wrap up spec ...".
 ---
 
 # FitMon Spec Format
 
 FitMon uses spec-driven development: every feature is specified in a `.md` file
 before Claude Code implements it. This skill enforces one consistent structure
-across two surfaces:
+across two surfaces, plus a closing routine once implementation is finished:
 
 - **Drafting gate** (Claude chat) — when generating a new spec, follow this
   skeleton so the output is implementation-ready without manual reformatting.
@@ -15,6 +15,8 @@ across two surfaces:
   the repo, check it against this skeleton. If required sections are missing
   or malformed, stop and report what's missing rather than improvising to
   fill the gap.
+- **Closing gate** (Claude Code) — after the spec is implemented, run the
+  housekeeping routine below so repo docs match the code.
 
 Reference `spec_template.md` in this skill's directory for the exact skeleton
 and section ordering.
@@ -83,3 +85,27 @@ When asked to implement a spec file:
 This is a structural check only — not a re-evaluation of the engineering
 decisions inside the spec. Content correctness remains the user's judgment
 call at drafting time.
+
+## Closing gate behavior (Claude Code)
+
+Run this once every item in the spec's Definition of done is implemented, or
+when the user asks to close/finish a spec. Do the steps in order and report the
+result of each:
+
+1. **Tests** — `uv run pytest tests/unit`. If anything fails, stop here and
+   report the failures; a spec is not closed with red tests.
+2. **Definition of done** — walk the spec's checkbox list and confirm each item
+   against the code (including README.md and Makefile entrypoints). List any
+   item not met instead of silently skipping it.
+3. **`.claude/state.md`** — add a dated entry under "Completed work" in the
+   existing style: `### spec \`NN-name.md\` — DONE (YYYY-MM-DD)`, a short
+   paragraph on what now works and how it was verified, then any deviations
+   from the spec as written and any new open questions. Update "Last updated"
+   and "Next spec to implement".
+4. **CLAUDE.md** — update the Implementation status table (Stub → Done, add
+   new components) and any tables or commands the spec changed.
+5. **`docs/structure.md`** — refresh with
+   `tree -I '__pycache__|*.pyc|.git|logs' > docs/structure.md`.
+6. **Report** — summarize what changed and what the user still needs to do
+   (e.g. commit, run a live check that needs credentials). Do not commit
+   unless asked.
