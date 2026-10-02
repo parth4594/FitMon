@@ -1,9 +1,9 @@
 ---
-name: fitmon-spec-format
+name: fitmon-spec-lifecycle
 description: Use whenever drafting a new FitMon implementation spec (Claude chat) or before implementing a spec file pasted into the repo (Claude Code). Enforces the FitMon spec-driven-development template — section order, required subsections, and standing project rules (uv only, no ORM, parameterized SQL, .env-only credentials, idempotent upserts). Also runs the closing gate (tests, state.md, CLAUDE.md status table, structure.md) once a spec's implementation is finished. Trigger on: "draft a spec for...", "write a spec...", a pasted spec_*.md file, "implement spec_*.md", or "close/finish/wrap up spec ...".
 ---
 
-# FitMon Spec Format
+# FitMon Spec Lifecycle
 
 FitMon uses spec-driven development: every feature is specified in a `.md` file
 before Claude Code implements it. This skill enforces one consistent structure
