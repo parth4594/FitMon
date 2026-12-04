@@ -1,0 +1,452 @@
+[
+ {
+  "name": "Abs Extension",
+  "muscleGroup": "Abs",
+  "equipment": "Machine",
+  "type": "weight_reps"
+ },
+ {
+  "name": "Ankle Touch",
+  "muscleGroup": "Abs",
+  "equipment": "None",
+  "type": "bodyweight_reps"
+ },
+ {
+  "name": "Back Extension (Machine)",
+  "muscleGroup": "Lower Back",
+  "equipment": "Machine",
+  "type": "weight_reps"
+ },
+ {
+  "name": "Bench Press (Dumbbell)",
+  "muscleGroup": "Chest",
+  "equipment": "Dumbbell",
+  "type": "weight_reps"
+ },
+ {
+  "name": "Bench Press (Smith Machine)",
+  "muscleGroup": "Chest",
+  "equipment": "Smith Machine",
+  "type": "weight_reps"
+ },
+ {
+  "name": "Bent Over Row (Barbell)",
+  "muscleGroup": "Upper Back",
+  "equipment": "Barbell",
+  "type": "weight_reps"
+ },
+ {
+  "name": "Bent Over Row - Underhand (Barbell)",
+  "muscleGroup": "Upper Back",
+  "equipment": "Barbell",
+  "type": "weight_reps"
+ },
+ {
+  "name": "Bicep Curl (Cable)",
+  "muscleGroup": "Biceps",
+  "equipment": "Cable",
+  "type": "weight_reps"
+ },
+ {
+  "name": "Bicep Curl (Dumbbell)",
+  "muscleGroup": "Biceps",
+  "equipment": "Dumbbell",
+  "type": "weight_reps"
+ },
+ {
+  "name": "Calf Press on Leg Press",
+  "muscleGroup": "Calves",
+  "equipment": "Machine",
+  "type": "weight_reps"
+ },
+ {
+  "name": "Chest Fly",
+  "muscleGroup": "Chest",
+  "equipment": "Machine",
+  "type": "weight_reps"
+ },
+ {
+  "name": "Chest Fly (Band)",
+  "muscleGroup": "Chest",
+  "equipment": "Band",
+  "type": "weight_reps"
+ },
+ {
+  "name": "Chest Fly (Machine)",
+  "muscleGroup": "Chest",
+  "equipment": "Machine",
+  "type": "weight_reps"
+ },
+ {
+  "name": "Chest Press (Machine)",
+  "muscleGroup": "Chest",
+  "equipment": "Machine",
+  "type": "weight_reps"
+ },
+ {
+  "name": "Close Grip Push-up",
+  "muscleGroup": "Triceps",
+  "equipment": "None",
+  "type": "bodyweight_reps"
+ },
+ {
+  "name": "Crunch (Machine)",
+  "muscleGroup": "Abs",
+  "equipment": "Machine",
+  "type": "weight_reps"
+ },
+ {
+  "name": "Crunch (Stability Ball)",
+  "muscleGroup": "Abs",
+  "equipment": "Other",
+  "type": "bodyweight_reps"
+ },
+ {
+  "name": "Cycling",
+  "muscleGroup": "Cardio",
+  "equipment": "Machine",
+  "type": "cardio"
+ },
+ {
+  "name": "Deadlift (Barbell)",
+  "muscleGroup": "Hamstrings",
+  "equipment": "Barbell",
+  "type": "weight_reps"
+ },
+ {
+  "name": "Dumbbell Seated Fly",
+  "muscleGroup": "Chest",
+  "equipment": "Dumbbell",
+  "type": "weight_reps"
+ },
+ {
+  "name": "Dumbbell Z Press",
+  "muscleGroup": "Shoulders",
+  "equipment": "Dumbbell",
+  "type": "weight_reps"
+ },
+ {
+  "name": "Face Pull",
+  "muscleGroup": "Shoulders",
+  "equipment": "Cable",
+  "type": "weight_reps"
+ },
+ {
+  "name": "Face Pull (Cable)",
+  "muscleGroup": "Shoulders",
+  "equipment": "Cable",
+  "type": "weight_reps"
+ },
+ {
+  "name": "Face Pull TRX",
+  "muscleGroup": "Shoulders",
+  "equipment": "Suspension",
+  "type": "bodyweight_reps"
+ },
+ {
+  "name": "Flat Leg Raise",
+  "muscleGroup": "Abs",
+  "equipment": "None",
+  "type": "bodyweight_reps"
+ },
+ {
+  "name": "Front Raise (Cable)",
+  "muscleGroup": "Shoulders",
+  "equipment": "Cable",
+  "type": "weight_reps"
+ },
+ {
+  "name": "Front Raise (Dumbbell)",
+  "muscleGroup": "Shoulders",
+  "equipment": "Dumbbell",
+  "type": "weight_reps"
+ },
+ {
+  "name": "Front Raise (Plate)",
+  "muscleGroup": "Shoulders",
+  "equipment": "Plate",
+  "type": "weight_reps"
+ },
+ {
+  "name": "Hammer Curl (Band)",
+  "muscleGroup": "Biceps",
+  "equipment": "Band",
+  "type": "weight_reps"
+ },
+ {
+  "name": "Hammer Curl (Dumbbell)",
+  "muscleGroup": "Biceps",
+  "equipment": "Dumbbell",
+  "type": "weight_reps"
+ },
+ {
+  "name": "Hanging Knee Raise",
+  "muscleGroup": "Abs",
+  "equipment": "None",
+  "type": "bodyweight_reps"
+ },
+ {
+  "name": "Hip thrust",
+  "muscleGroup": "Glutes",
+  "equipment": "Machine",
+  "type": "weight_reps"
+ },
+ {
+  "name": "Hip Thrust (Machine)",
+  "muscleGroup": "Glutes",
+  "equipment": "Machine",
+  "type": "weight_reps"
+ },
+ {
+  "name": "Incline Bench Press (Smith Machine)",
+  "muscleGroup": "Chest",
+  "equipment": "Smith Machine",
+  "type": "weight_reps"
+ },
+ {
+  "name": "Incline Push-up",
+  "muscleGroup": "Chest",
+  "equipment": "None",
+  "type": "bodyweight_reps"
+ },
+ {
+  "name": "Lat Pulldown (Cable)",
+  "muscleGroup": "Lats",
+  "equipment": "Cable",
+  "type": "weight_reps"
+ },
+ {
+  "name": "Lat Pulldown (Machine)",
+  "muscleGroup": "Lats",
+  "equipment": "Machine",
+  "type": "weight_reps"
+ },
+ {
+  "name": "Lateral Raise (Cable)",
+  "muscleGroup": "Shoulders",
+  "equipment": "Cable",
+  "type": "weight_reps"
+ },
+ {
+  "name": "Lateral Raise (Dumbbell)",
+  "muscleGroup": "Shoulders",
+  "equipment": "Dumbbell",
+  "type": "weight_reps"
+ },
+ {
+  "name": "Leg Extension (Machine)",
+  "muscleGroup": "Quadriceps",
+  "equipment": "Machine",
+  "type": "weight_reps"
+ },
+ {
+  "name": "Leg Press Horizontal (Machine)",
+  "muscleGroup": "Quadriceps",
+  "equipment": "Machine",
+  "type": "weight_reps"
+ },
+ {
+  "name": "Overhead Triceps Extension (Cable)",
+  "muscleGroup": "Triceps",
+  "equipment": "Cable",
+  "type": "weight_reps"
+ },
+ {
+  "name": "Pendlay Row (Barbell)",
+  "muscleGroup": "Upper Back",
+  "equipment": "Barbell",
+  "type": "weight_reps"
+ },
+ {
+  "name": "Plank",
+  "muscleGroup": "Abs",
+  "equipment": "None",
+  "type": "duration"
+ },
+ {
+  "name": "Pull Up",
+  "muscleGroup": "Lats",
+  "equipment": "None",
+  "type": "bodyweight_reps"
+ },
+ {
+  "name": "Pull Up (Band)",
+  "muscleGroup": "Lats",
+  "equipment": "Band",
+  "type": "bodyweight_reps"
+ },
+ {
+  "name": "Push Up",
+  "muscleGroup": "Chest",
+  "equipment": "None",
+  "type": "bodyweight_reps"
+ },
+ {
+  "name": "Reverse Bicep Curl",
+  "muscleGroup": "Forearms",
+  "equipment": "Cable",
+  "type": "weight_reps"
+ },
+ {
+  "name": "Reverse Crunch",
+  "muscleGroup": "Abs",
+  "equipment": "None",
+  "type": "bodyweight_reps"
+ },
+ {
+  "name": "Reverse Curl (Barbell)",
+  "muscleGroup": "Forearms",
+  "equipment": "Barbell",
+  "type": "weight_reps"
+ },
+ {
+  "name": "Reverse Fly (Machine)",
+  "muscleGroup": "Shoulders",
+  "equipment": "Machine",
+  "type": "weight_reps"
+ },
+ {
+  "name": "Rotator",
+  "muscleGroup": "Shoulders",
+  "equipment": "Machine",
+  "type": "weight_reps"
+ },
+ {
+  "name": "Running (Treadmill)",
+  "muscleGroup": "Cardio",
+  "equipment": "Machine",
+  "type": "cardio"
+ },
+ {
+  "name": "Russian Twist",
+  "muscleGroup": "Abs",
+  "equipment": "None",
+  "type": "bodyweight_reps"
+ },
+ {
+  "name": "Seated Leg Curl (Machine)",
+  "muscleGroup": "Hamstrings",
+  "equipment": "Machine",
+  "type": "weight_reps"
+ },
+ {
+  "name": "Seated Leg Press (Machine)",
+  "muscleGroup": "Quadriceps",
+  "equipment": "Machine",
+  "type": "weight_reps"
+ },
+ {
+  "name": "Seated Row (Cable)",
+  "muscleGroup": "Upper Back",
+  "equipment": "Cable",
+  "type": "weight_reps"
+ },
+ {
+  "name": "Seated Row (Machine)",
+  "muscleGroup": "Upper Back",
+  "equipment": "Machine",
+  "type": "weight_reps"
+ },
+ {
+  "name": "Shoulder Press (Plate Loaded)",
+  "muscleGroup": "Shoulders",
+  "equipment": "Machine",
+  "type": "weight_reps"
+ },
+ {
+  "name": "Single Arm Lateral Raise (Cable)",
+  "muscleGroup": "Shoulders",
+  "equipment": "Cable",
+  "type": "weight_reps"
+ },
+ {
+  "name": "Skullcrusher (Dumbbell)",
+  "muscleGroup": "Triceps",
+  "equipment": "Dumbbell",
+  "type": "weight_reps"
+ },
+ {
+  "name": "Squat (Bodyweight)",
+  "muscleGroup": "Quadriceps",
+  "equipment": "None",
+  "type": "bodyweight_reps"
+ },
+ {
+  "name": "Squat (Dumbbell)",
+  "muscleGroup": "Quadriceps",
+  "equipment": "Dumbbell",
+  "type": "weight_reps"
+ },
+ {
+  "name": "Squat (Smith Machine)",
+  "muscleGroup": "Quadriceps",
+  "equipment": "Smith Machine",
+  "type": "weight_reps"
+ },
+ {
+  "name": "Superman",
+  "muscleGroup": "Lower Back",
+  "equipment": "None",
+  "type": "bodyweight_reps"
+ },
+ {
+  "name": "Torso Rotation",
+  "muscleGroup": "Abs",
+  "equipment": "Machine",
+  "type": "weight_reps"
+ },
+ {
+  "name": "Tricep Dips Bench",
+  "muscleGroup": "Triceps",
+  "equipment": "None",
+  "type": "bodyweight_reps"
+ },
+ {
+  "name": "Triceps Extension",
+  "muscleGroup": "Triceps",
+  "equipment": "Machine",
+  "type": "weight_reps"
+ },
+ {
+  "name": "Triceps Extension (Cable)",
+  "muscleGroup": "Triceps",
+  "equipment": "Cable",
+  "type": "weight_reps"
+ },
+ {
+  "name": "Triceps Extension (Dumbbell)",
+  "muscleGroup": "Triceps",
+  "equipment": "Dumbbell",
+  "type": "weight_reps"
+ },
+ {
+  "name": "Triceps Pushdown",
+  "muscleGroup": "Triceps",
+  "equipment": "Cable",
+  "type": "weight_reps"
+ },
+ {
+  "name": "Triceps Pushdown (Cable - Straight Bar)",
+  "muscleGroup": "Triceps",
+  "equipment": "Cable",
+  "type": "weight_reps"
+ },
+ {
+  "name": "TRX Narrow Row",
+  "muscleGroup": "Upper Back",
+  "equipment": "Suspension",
+  "type": "bodyweight_reps"
+ },
+ {
+  "name": "Wide Grip Pull Up",
+  "muscleGroup": "Lats",
+  "equipment": "None",
+  "type": "bodyweight_reps"
+ },
+ {
+  "name": "Wide Pull Up",
+  "muscleGroup": "Lats",
+  "equipment": "None",
+  "type": "bodyweight_reps"
+ }
+]

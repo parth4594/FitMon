@@ -1,0 +1,9 @@
+// Shared build settings. Secrets live in Secrets.xcconfig (gitignored), which mirrors
+// the repo's .env. Copy Secrets.example.xcconfig → Secrets.xcconfig and fill it in.
+// The app still builds and runs without it (local-only mode, no Supabase sync).
+SUPABASE_HOST =
+SUPABASE_ANON_KEY =
+SUPABASE_EMAIL =
+SUPABASE_PASSWORD =
+
+#include? "Secrets.xcconfig"

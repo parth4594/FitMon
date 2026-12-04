@@ -24,6 +24,7 @@ _PROJECT_ROOT = Path(__file__).resolve().parent.parent
 _SETUP_SCRIPTS = [
     _PROJECT_ROOT / "utils" / "create_raw_tables.sql",
     _PROJECT_ROOT / "utils" / "create_meta_tables.sql",
+    _PROJECT_ROOT / "utils" / "create_app_api.sql",
 ]
 
 _CONTEXT_SETTINGS = {"help_option_names": ["-h", "--help"]}

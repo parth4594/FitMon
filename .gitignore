@@ -23,4 +23,9 @@ __pycache__/
 
 # state files
 .claude/state.md
-.status/
+.status/ios/FitMon/Config/Secrets.xcconfig
+
+# Xcode
+xcuserdata/
+ios/build/
+DerivedData/
