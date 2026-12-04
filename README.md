@@ -24,7 +24,7 @@ FitMon is a project designed to replace commercial fitness apps with a fully own
 |---|---|
 | Database | PostgreSQL (via Supabase) |
 | Transformations | dbt Core |
-| Data ingestion | Strong CSV export / Hevy API (planned) |
+| Data ingestion | Strong CSV export / Hevy CSV export / Hevy API |
 | Health metrics | Apple Health XML export |
 | Bot interface | Telegram bot + Claude API |
 | Dashboard | Grafana |
@@ -35,7 +35,7 @@ FitMon is a project designed to replace commercial fitness apps with a fully own
 ## Data Sources
 
 - **Strong** — historical workout data via CSV export
-- **Hevy** — planned migration (official public API)
+- **Hevy** — historical workout data via CSV export; ongoing sync via the official Hevy API
 - **Apple Health / Apple Watch** — steps, heart rate, sleep, active calories
 
 
@@ -56,8 +56,10 @@ supabase start
 # Install Python dependencies from pyproject.toml
 uv sync
 
-# Configure Supabase credentials (never hardcoded — read from .env)
-cp .env.example .env   # then fill in SUPABASE_DB_HOST / PORT / NAME / USER / PASSWORD
+# Configure credentials (never hardcoded — read from .env)
+cp .env.example .env   # then fill in SUPABASE_DB_* / HEVY_API_KEY / SMTP_* / ALERT_EMAIL_TO
+# For Gmail SMTP: SMTP_PASSWORD must be a 16-char App Password, not your
+# normal password — Google Account -> Security -> 2-Step Verification -> App Passwords.
 ```
 
 ---
@@ -77,6 +79,11 @@ make setup-db                                                      # Create all 
 make ingest FILE=path/to/export.csv SOURCE=strong                  # Ingest a CSV (language auto-detected)
 make ingest FILE=path/to/export.csv SOURCE=strong LANG_CODE=de     # ...with an explicit language
 make ingest FILE=path/to/export.csv SOURCE=strong DEBUG=1          # ...with verbose console logging
+make ingest FILE=path/to/export.csv SOURCE=hevy LANG_CODE=en       # Ingest a Hevy CSV export
+make test-hevy-connection                                         # Verify HEVY_API_KEY is valid
+make backfill-hevy-ids                                             # One-time: patch hevy_workout_id onto CSV rows (run before first sync-hevy MODE=full)
+make sync-hevy MODE=full                                           # First-ever Hevy API sync (full history)
+make sync-hevy                                                     # Subsequent syncs (MODE defaults to auto → incremental)
 make test                                                          # uv run pytest tests/unit
 make test-integration                                              # uv run pytest tests/integration
 make dbt-seed                                                      # cd dbt && uv run dbt seed
@@ -108,6 +115,7 @@ on any subcommand:
 uv run python -m src.cli --help
 uv run python -m src.cli ingest-csv --help
 uv run python -m src.cli setup-db --help
+uv run python -m src.cli sync-hevy --help
 ```
 
 **Setup**
@@ -128,10 +136,63 @@ uv run python -m src.cli ingest-csv --file path/to/export.csv --source strong --
 # Auto-detect language from the CSV header row (--source is always required)
 uv run python -m src.cli ingest-csv --file path/to/export.csv --source strong
 
-# Future sources (e.g. Hevy API, Apple Health) once implemented:
-uv run python -m src.cli sync-hevy
+# Hevy CSV export (English only — no German locale variant)
+uv run python -m src.cli ingest-csv --file path/to/hevy_export.csv --source hevy --lang en
+
+# Future source (Apple Health) once implemented:
 uv run python -m src.cli parse-health --file path/to/export.xml
 ```
+
+**Hevy API sync**
+
+```bash
+# Verify HEVY_API_KEY is valid
+uv run python -m src.cli test-hevy-connection
+
+# One-time only, before the very first full sync: patch hevy_workout_id onto
+# CSV-ingested raw.workout_sessions rows by matching started_at against the
+# API, so the full sync's ON CONFLICT (hevy_workout_id) finds those rows
+# instead of inserting duplicates. Confirm zero NULL hevy_workout_id remain
+# before proceeding.
+uv run python -m utils.backfill_hevy_workout_ids
+
+# First-ever sync — full historical pull via GET /v1/workouts
+uv run python -m src.cli sync-hevy --mode full
+
+# Every subsequent run (e.g. from cron) — event-diff pull since the last
+# successful run, via GET /v1/workouts/events
+uv run python -m src.cli sync-hevy --mode incremental
+
+# Default: auto-detects full vs incremental from meta.ingestion_log
+uv run python -m src.cli sync-hevy
+```
+
+**Scheduling (launchd).** macOS doesn't run `cron` reliably for a machine
+that sleeps, so the daily sync and its health check are launchd
+`LaunchAgent`s instead — plists live in `launchd/`, and launchd
+automatically catches up a missed run (e.g. the machine was asleep at
+14:00) as soon as the machine wakes, rather than skipping it.
+
+```bash
+make install-cron         # install + load both jobs (idempotent, safe to re-run)
+make test-cron             # force-fire sync-hevy right now, without waiting for 14:00
+make check-pipeline-health # run the staleness check manually
+make uninstall-cron        # unload + remove both jobs
+```
+
+| Job | Schedule | What it does |
+|---|---|---|
+| `com.fitmon.sync-hevy` | Daily, 14:00 Europe/Berlin | `sync-hevy --mode auto --trigger-source cron` |
+| `com.fitmon.pipeline-health-check` | Hourly | Emails a warning if sync-hevy hasn't even been attempted in 25+ hours |
+
+Every run — manual or cron, success or failure — sends an email (see
+`ALERT_EMAIL_TO` in `.env`) summarizing rows inserted/updated/skipped, or
+the failure reason. `meta.ingestion_log.trigger_source` records `manual`
+vs `cron` for every row; a cron run that started more than 15 minutes
+after its 14:00 schedule (i.e. launchd caught it up after the machine
+woke from sleep) is flagged in `meta.ingestion_log.details` and called
+out in its email. Logs from the launchd jobs themselves land in
+`logs/launchd-sync-hevy.log` and `logs/launchd-health-check.log`.
 
 **Logging.** By default the console shows `INFO` and above; every run also
 appends full `DEBUG`-level detail to `logs/pipeline_<YYYY-MM-DD>.log`
@@ -169,12 +230,13 @@ uv run pytest tests/integration
 
 - [x] Supabase schema setup
 - [x] Strong CSV import script
+- [x] Hevy CSV import script
+- [x] Hevy API sync (full + incremental)
 - [ ] Apple Health XML parser
 - [ ] Telegram bot for ongoing workout logging
 - [ ] dbt transformation models
 - [ ] Grafana dashboard (PRs, volume, frequency heatmap)
 - [ ] Real-time workout analysis via Claude API
-- [ ] Migrate to Hevy API
 
 ---
 
