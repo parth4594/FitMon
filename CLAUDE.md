@@ -8,10 +8,14 @@ dashboards via Grafana.
 ---
 ## Session start
 At the start of every session:
-1. Run `tree -I '__pycache__|*.pyc|.git' > docs/structure.md` to refresh repo structure
+1. Run `tree -I '__pycache__|*.pyc|.git|logs' > docs/structure.md` to refresh repo structure
 2. Read docs/structure.md
 3. Read .claude/state.md
 4. Update CLAUDE.md wrt. the points written in .claude/state.md
+
+When implementing a spec from `.claude/specs/`, load the `fitmon-spec-lifecycle`
+skill and always finish with its closing gate (tests, state.md, implementation
+status table, structure.md) — also when the work spans multiple sessions.
 ---
 ## Architecture
 **Where things belong:**
@@ -103,12 +107,13 @@ uv run pytest tests/integration
 | Component | Status |
 |---|---|
 | `src/db/postgres.py` | Done |
+| `src/ingestion/ingest_workout_csv.py` | Done — Strong + Hevy CSV |
 | `src/ingestion/hevy_api_client.py` | Done |
 | `src/ingestion/ingest_hevy_api.py` | Done |
 | `src/pipeline.py` | Done — sync-hevy orchestration, alert emails, health check |
 | `src/notifications/email_sender.py` | Done |
 | `src/services/notification_formatting.py` | Done |
-| `src/ingestion/apple_health.py` | Stub |
+| `src/ingestion/ingest_apple_health_data.py` | Stub |
 | `dbt/seeds/dim_exercises.csv` | Stub |
 | `dbt/models/staging/stg_workouts.sql` | Stub |
 | `dbt/models/staging/stg_sets.sql` | Stub |

@@ -1,0 +1,51 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\" && tree -I '__pycache__|*.pyc|.git|logs' > docs/structure.md; echo '=== docs/structure.md (refreshed) ==='; cat docs/structure.md; echo; echo '=== .claude/state.md ==='; cat .claude/state.md; echo; echo 'Reminder: reconcile CLAUDE.md with state.md (CLAUDE.md session-start step 4).'",
+            "statusMessage": "Refreshing structure.md and loading state.md"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=$(jq -r '.tool_input.file_path // empty'); b=$(basename \"$f\"); case \"$b\" in .env.example) ;; .env|.env.*) echo \"Blocked: $b holds secrets. Edit it manually.\" >&2; exit 2 ;; uv.lock) echo 'Blocked: uv.lock is managed by uv. Use uv add / uv remove / uv sync.' >&2; exit 2 ;; esac; exit 0"
+          },
+          {
+            "type": "command",
+            "command": "input=$(cat); f=$(jq -r '.tool_input.file_path // empty' <<<\"$input\"); case \"$f\" in *.py|*.sql) ;; *) exit 0 ;; esac; jq -r '.tool_input.new_string // .tool_input.content // empty' <<<\"$input\" | perl -0777 -ne 'if (/(?<![\\w])[fF][rR]?(\"\"\"|\\x27\\x27\\x27|\"|\\x27)(?:(?!\\1).)*?\\b(?:SELECT\\s.+?\\sFROM|INSERT\\s+INTO|UPDATE\\s+\\w[\\w.]*\\s+SET|DELETE\\s+FROM)\\b/s) { print STDERR \"Blocked: SQL built in an f-string. Use %s parameters (psycopg2.sql for identifiers).\\n\"; exit 2 } while (/INSERT\\s+INTO\\b(.*?)(?:\"\"\"|\\x27\\x27\\x27|;|\\z)/gsi) { if ($1 !~ /ON\\s+CONFLICT/i) { print q({\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"permissionDecision\":\"ask\",\"permissionDecisionReason\":\"INSERT without ON CONFLICT: ingestion must upsert. Approve only for append-only tables such as meta.ingestion_log.\"}}); exit 0 } }'"
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "jq -r '.tool_input.command // empty' | grep -qE '(^|[;&|(][[:space:]]*)(sudo[[:space:]]+)?(pip3?|poetry)([[:space:]]|$)|python[0-9.]*[[:space:]]+-m[[:space:]]+pip([[:space:]]|$)|uv[[:space:]]+pip[[:space:]]+(install|uninstall)' && { echo 'Blocked: this project uses uv only. Use uv add / uv remove / uv sync.' >&2; exit 2; }; exit 0"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=$(jq -r '.tool_input.file_path // empty'); case \"$f\" in *.py) cd \"$CLAUDE_PROJECT_DIR\" && uv run --quiet ruff format --quiet \"$f\" ;; esac; exit 0",
+            "statusMessage": "ruff format"
+          }
+        ]
+      }
+    ]
+  }
+}
