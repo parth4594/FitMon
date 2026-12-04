@@ -16,9 +16,7 @@ dbt/logs/
 
 # Python cache files
 __pycache__/
-*.pyc
-*.pyo
-*.pyd
+*.py[cod]
 
 # data files
 .data/

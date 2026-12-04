@@ -15,6 +15,9 @@ from src.pipeline import check_pipeline_health, run_hevy_sync
 configure_logging()
 logger = logging.getLogger(__name__)
 
+configure_logging()
+logger = logging.getLogger(__name__)
+
 console = Console()
 
 _PROJECT_ROOT = Path(__file__).resolve().parent.parent
