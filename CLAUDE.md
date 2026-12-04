@@ -27,6 +27,8 @@ status table, structure.md) — also when the work spans multiple sessions.
 - Aggregations → `dbt/models/marts/` only
 - Exercise name canonicalization → `dbt/seeds/dim_exercises.csv`
 - EDA → `notebooks/` only, never imported by src
+- iOS app → `ios/` (SwiftUI). It writes to Supabase only through the `public.fitmon_*`
+  functions in `utils/create_app_api.sql` (PostgREST RPC, idempotent upserts); see `ios/README.md`
 ---
 ## Data layer
 **Schemas in Supabase:**
@@ -37,9 +39,10 @@ status table, structure.md) — also when the work spans multiple sessions.
 **Raw tables:**
 | Table | Source | Key column |
 |---|---|---|
-| `raw.workout_sessions` | CSV / Hevy API | `hevy_workout_id` |
-| `raw.sets` | CSV / Hevy API | `set_id` |
-| `raw.exercises` | CSV / Hevy API | `exercise_id` |
+| `raw.workout_sessions` | CSV / Hevy API / iOS app | `hevy_workout_id` (API), `workout_session_id` (app) |
+| `raw.sets` | CSV / Hevy API / iOS app | `set_id` |
+| `raw.exercises` | CSV / Hevy API / iOS app | `exercise_id` |
+| `raw.workout_heart_rate` | iOS app (HealthKit) | `(workout_session_id, sampled_at)` |
 
 **Key dbt models:**
 | Model | Layer | Purpose |
@@ -97,6 +100,10 @@ uv run dbt run --select fct_strength_prs     # Single model
 uv run dbt test                              # Run all tests
 uv run dbt run --full-refresh                # Recompute from scratch
 
+# iOS app (macOS + Xcode 16+)
+open ios/FitMon.xcodeproj
+xcodebuild -project ios/FitMon.xcodeproj -scheme FitMon -destination 'platform=iOS Simulator,name=iPhone 16' build
+
 # Tests
 uv run pytest tests/unit
 uv run pytest tests/integration
@@ -114,6 +121,8 @@ uv run pytest tests/integration
 | `src/notifications/email_sender.py` | Done |
 | `src/services/notification_formatting.py` | Done |
 | `src/ingestion/ingest_apple_health_data.py` | Stub |
+| `utils/create_app_api.sql` | Done — app RPCs + `raw.workout_heart_rate` |
+| `ios/` (FitMon iOS app) | Prototype — SwiftUI logging, HealthKit HR, Supabase sync |
 | `dbt/seeds/dim_exercises.csv` | Stub |
 | `dbt/models/staging/stg_workouts.sql` | Stub |
 | `dbt/models/staging/stg_sets.sql` | Stub |
